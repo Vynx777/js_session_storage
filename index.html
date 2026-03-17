@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="firstname" id="firstname">
+    <input type="button" onclick="submit_name()" value="Dalej" id="next">
+
+    <h2 id="welcome-msg"></h2>
+</body>
+<script>
+
+    const firstname = sessionStorage.getItem('firstname');
+
+    if (firstname) {
+        document.querySelector("#firstname").style.display = "none";
+        document.querySelector("#next").style.display = "none";
+        document.getElementById('welcome-msg').innerText = "Sesja aktywna dla: " + firstname;
+    } else {
+        document.querySelector("#next").style.display = "block";
+        document.querySelector("#firstname").style.display = "block";
+    }
+
+    function submit_name() {
+        let name = document.querySelector("#firstname").value;
+        sessionStorage.setItem("firstname", name);
+        window.location.href = "./strona2.html";
+    }
+</script>
+</html>
